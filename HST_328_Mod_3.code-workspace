@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../module3-on-air"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "module3-on-air"
+	}
+}

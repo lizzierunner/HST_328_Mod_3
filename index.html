@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>America's Women — A Revue in Three Acts</title>
+<meta name="description" content="An Art Deco study app for Module 3: American women of the 1920s, 1930s, and the WWII home front." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Poiret+One&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0B0B0D;
+  --noir-2:#14141A;
+  --noir-3:#1D1D25;
+  --gold:#C9A227;
+  --gold-lt:#E8D28A;
+  --gold-dim:#6B571A;
+  --jade:#1F6B5C;
+  --jade-lt:#3E9B87;
+  --coral:#C1452E;
+  --coral-lt:#D96A52;
+  --ivory:#F0E9DA;
+  --ivory-dim:#9C978C;
+
+  --act:var(--gold);
+  --act-lt:var(--gold-lt);
+
+  --step: polygon(
+    0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0,
+    calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%,
+    12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px)
+  );
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--noir);
+  color:var(--ivory);
+  font-family:'Josefin Sans',system-ui,sans-serif;
+  font-weight:300;
+  min-height:100vh;
+  padding:0 0 4rem;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Deco frame ---------- */
+.frame{
+  position:relative;
+  background:var(--noir-2);
+  padding:2px;
+  clip-path:var(--step);
+}
+.frame::before{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(150deg,var(--gold-lt),var(--gold-dim) 40%,var(--gold) 70%,var(--gold-dim));
+  clip-path:var(--step);
+  z-index:0;
+}
+.frame > .frame-in{
+  position:relative;
+  z-index:1;
+  background:var(--noir-2);
+  clip-path:var(--step);
+  height:100%;
+}
+
+/* ---------- Marquee ---------- */
+.marquee{
+  position:relative;
+  overflow:hidden;
+  padding:3.5rem 1.25rem 2.75rem;
+  text-align:center;
+  border-bottom:1px solid var(--gold-dim);
+}
+.sunburst{
+  position:absolute;
+  left:50%; top:52%;
+  width:min(180vw,1100px);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,
+    rgba(201,162,39,.30) 0deg 2.4deg,
+    transparent 2.4deg 7.2deg);
+  -webkit-mask-image:radial-gradient(circle, #000 4%, rgba(0,0,0,.55) 32%, transparent 62%);
+  mask-image:radial-gradient(circle, #000 4%, rgba(0,0,0,.55) 32%, transparent 62%);
+  animation:turn 140s linear infinite;
+  pointer-events:none;
+}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.marquee-inner{position:relative;z-index:1}
+
+.eyebrow{
+  font-size:.68rem;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:400;
+}
+.rule{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  margin:.85rem auto;max-width:340px;
+}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold))}
+.rule i:last-child{background:linear-gradient(90deg,var(--gold),var(--gold-dim),transparent)}
+.rule span{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+
+h1{
+  font-family:'Limelight',display;
+  font-weight:400;
+  font-size:clamp(1.9rem,7.5vw,3.6rem);
+  line-height:1.05;
+  letter-spacing:.03em;
+  color:var(--ivory);
+  text-shadow:0 0 34px rgba(201,162,39,.4);
+}
+.subtitle{
+  font-family:'Poiret One',display;
+  font-size:clamp(.95rem,3.2vw,1.3rem);
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--gold-lt);
+  margin-top:.7rem;
+}
+.house{
+  margin-top:1.1rem;
+  font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory-dim);
+}
+
+/* ---------- Shell ---------- */
+main{max-width:760px;margin:0 auto;padding:2.25rem 1.1rem 0}
+
+.section-label{
+  font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.9rem;font-weight:400;
+}
+
+/* ---------- Act tickets ---------- */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.act{
+  position:relative;background:none;border:0;padding:0;cursor:pointer;
+  font-family:inherit;color:inherit;text-align:center;
+}
+.act .frame-in{padding:1rem .5rem;transition:background .25s}
+.act .num{
+  font-family:'Limelight',display;font-size:1.35rem;line-height:1;
+  color:var(--gold);transition:color .25s;
+}
+.act .nm{
+  font-family:'Poiret One',display;font-size:.95rem;letter-spacing:.1em;
+  margin-top:.4rem;text-transform:uppercase;
+}
+.act .yr{font-size:.62rem;letter-spacing:.2em;color:var(--ivory-dim);margin-top:.25rem}
+.act[aria-pressed="true"] .frame-in{background:var(--act)}
+.act[aria-pressed="true"] .num,
+.act[aria-pressed="true"] .nm{color:var(--noir)}
+.act[aria-pressed="true"] .yr{color:rgba(11,11,13,.72)}
+.act:hover .frame-in{background:rgba(201,162,39,.12)}
+.act[aria-pressed="true"]:hover .frame-in{background:var(--act)}
+
+/* ---------- Bill (mode grid) ---------- */
+.bill{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.6rem}
+.turn{
+  background:none;border:0;padding:0;cursor:pointer;font-family:inherit;
+  color:inherit;text-align:left;
+}
+.turn .frame-in{padding:1.15rem 1rem;height:100%;transition:background .25s}
+.turn:hover .frame-in{background:var(--noir-3)}
+.turn .t{
+  font-family:'Poiret One',display;font-size:1.22rem;letter-spacing:.06em;
+  color:var(--gold-lt);
+}
+.turn .d{font-size:.82rem;color:var(--ivory-dim);margin-top:.3rem;line-height:1.45}
+.turn .ord{
+  font-family:'Limelight',display;font-size:.72rem;color:var(--gold-dim);
+  letter-spacing:.1em;display:block;margin-bottom:.45rem;
+}
+
+.tally{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-top:1.5rem;padding-top:.9rem;border-top:1px solid var(--noir-3);
+  font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory-dim);
+}
+.tally b{font-family:'Limelight',display;font-size:1.05rem;color:var(--gold);letter-spacing:.04em;font-weight:400}
+
+/* ---------- Top bar ---------- */
+.bar{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+.back{
+  background:none;border:1px solid var(--gold-dim);color:var(--gold);
+  width:34px;height:34px;cursor:pointer;font-size:1rem;line-height:1;
+  display:grid;place-items:center;transition:.2s;flex:none;
+}
+.back:hover{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+.bar h2{
+  font-family:'Poiret One',display;font-weight:400;
+  font-size:1.35rem;letter-spacing:.08em;color:var(--ivory);
+}
+.chip{
+  margin-left:auto;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--noir);background:var(--act);padding:.3rem .6rem;font-weight:400;
+}
+
+.meta{
+  display:flex;justify-content:space-between;
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ivory-dim);margin-bottom:.85rem;
+}
+
+/* ---------- Flip card ---------- */
+.deck{perspective:1600px;margin-bottom:1rem}
+.card{
+  position:relative;width:100%;min-height:290px;
+  transform-style:preserve-3d;transition:transform .62s cubic-bezier(.4,.05,.2,1);
+  cursor:pointer;background:none;border:0;padding:0;font-family:inherit;
+  color:inherit;text-align:left;display:block;
+}
+.card.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.face .frame-in{
+  padding:1.9rem 1.5rem;height:100%;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.face.back{transform:rotateY(180deg)}
+.face.back .frame-in{background:var(--noir-2)}
+.face .tag{
+  font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.9rem;
+}
+.face .q{
+  font-family:'Poiret One',display;font-size:1.4rem;line-height:1.4;color:var(--ivory);
+}
+.face .a{font-size:1rem;line-height:1.62;color:var(--ivory)}
+.face .a em{color:var(--act-lt);font-style:normal}
+.known{
+  position:absolute;top:.9rem;right:1rem;color:var(--gold);
+  font-size:.95rem;letter-spacing:.1em;
+}
+
+/* ---------- Buttons ---------- */
+.row{display:flex;gap:.6rem}
+.btn{
+  flex:1;background:none;border:1px solid var(--gold-dim);color:var(--gold-lt);
+  padding:.85rem .7rem;cursor:pointer;font-family:'Josefin Sans',sans-serif;
+  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;transition:.2s;
+}
+.btn:hover{background:var(--gold);color:var(--noir);border-color:var(--gold)}
+.btn.solid{background:var(--act);border-color:var(--act);color:var(--noir)}
+.btn.solid:hover{filter:brightness(1.18)}
+
+/* ---------- Quiz ---------- */
+.opts{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem}
+.opt{
+  background:var(--noir-3);border:1px solid transparent;color:var(--ivory);
+  padding:.8rem .9rem;cursor:pointer;text-align:left;font-family:inherit;
+  font-size:.98rem;transition:.18s;display:flex;justify-content:space-between;
+  align-items:center;gap:.6rem;
+}
+.opt:hover:not(:disabled){border-color:var(--gold-dim)}
+.opt:disabled{cursor:default}
+.opt .mk{font-size:.85rem;flex:none}
+.opt.right{border-color:var(--jade-lt);background:rgba(31,107,92,.26);color:#EAF6F2}
+.opt.right .mk{color:var(--jade-lt)}
+.opt.wrong{border-color:var(--coral);background:rgba(193,69,46,.22)}
+.opt.wrong .mk{color:var(--coral-lt)}
+.why{
+  margin-top:1rem;padding-top:.85rem;border-top:1px dashed var(--gold-dim);
+  font-style:italic;font-size:.92rem;line-height:1.6;color:var(--ivory-dim);
+}
+.qtext{font-family:'Poiret One',display;font-size:1.28rem;line-height:1.4}
+
+/* ---------- Charleston ---------- */
+.clock{
+  font-family:'Limelight',display;font-size:1.9rem;color:var(--act);letter-spacing:.02em;
+}
+.clock.rest{color:var(--jade-lt)}
+.breather{
+  text-align:center;padding:2.6rem 1.4rem;background:rgba(31,107,92,.16);
+  border:1px solid var(--jade);
+}
+.breather .big{font-family:'Poiret One',display;font-size:1.5rem;color:var(--jade-lt)}
+.breather p{margin-top:.5rem;color:var(--ivory-dim);font-size:.92rem}
+
+/* ---------- Result ---------- */
+.result{text-align:center;padding:2.6rem 1.4rem}
+.result .h{font-family:'Poiret One',display;font-size:1.4rem;letter-spacing:.1em;color:var(--gold-lt)}
+.result .n{
+  font-family:'Limelight',display;font-size:3.4rem;color:var(--act);
+  margin:.5rem 0;line-height:1;
+}
+.result .s{color:var(--ivory-dim);font-size:.92rem;letter-spacing:.06em}
+.result .btn{flex:none;margin-top:1.5rem;padding:.85rem 1.8rem}
+
+/* ---------- Playbill / progress ---------- */
+.total{text-align:center;padding:1.9rem 1rem}
+.total .l{font-size:.64rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.total .v{font-family:'Limelight',display;font-size:3.5rem;color:var(--ivory);line-height:1.05;margin-top:.3rem}
+
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-top:.9rem}
+.stat .frame-in{padding:.95rem .7rem;text-align:center}
+.stat .nm{font-family:'Poiret One',display;font-size:.9rem;letter-spacing:.05em}
+.stat .fr{font-family:'Limelight',display;font-size:1.3rem;margin:.35rem 0}
+.meter{height:5px;background:var(--noir-3);overflow:hidden}
+.meter i{display:block;height:100%;transition:width .5s}
+.stat .bs{font-size:.62rem;letter-spacing:.14em;color:var(--ivory-dim);margin-top:.5rem;text-transform:uppercase}
+
+.record{
+  display:flex;align-items:center;gap:.9rem;margin-top:.9rem;padding:1rem;
+  border:1px solid var(--noir-3);
+}
+.record .di{width:9px;height:9px;background:var(--coral);transform:rotate(45deg);flex:none}
+.record .rt{font-size:.95rem}
+.record .rs{font-size:.72rem;color:var(--ivory-dim);letter-spacing:.1em}
+
+.reset{
+  width:100%;margin-top:.9rem;background:none;border:1px dashed var(--coral);
+  color:var(--coral-lt);padding:.75rem;cursor:pointer;font-family:inherit;
+  font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;transition:.2s;
+}
+.reset:hover{background:var(--coral);color:var(--ivory);border-style:solid}
+
+.curtain{text-align:center;color:var(--ivory-dim);padding:3rem 1rem;font-family:'Poiret One',display;letter-spacing:.2em}
+
+:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+
+@media(max-width:560px){
+  .bill{grid-template-columns:1fr}
+  .acts{gap:.45rem}
+  .act .nm{font-size:.8rem}
+  .stats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="marquee">
+  <div class="sunburst" aria-hidden="true"></div>
+  <div class="marquee-inner">
+    <p class="eyebrow">Module Three &middot; Tonight Only</p>
+    <div class="rule" aria-hidden="true"><i></i><span></span><i></i></div>
+    <h1>America's Women</h1>
+    <p class="subtitle">A Revue in Three Acts</p>
+    <p class="house">Flappers &middot; The Depression &middot; The Home Front</p>
+  </div>
+</header>
+
+<main id="stage"></main>
+
+<script>
+/* =========================================================
+   THE BILL — content drawn from America's Women ch.15–17
+   and the Module 3 lectures.
+   ========================================================= */
+
+const ACTS = [
+  { id:"twenties", num:"Act I",   name:"The Twenties", years:"1920–1929", color:"--gold",  lt:"--gold-lt"  },
+  { id:"thirties", num:"Act II",  name:"The Thirties", years:"1930–1939", color:"--jade",  lt:"--jade-lt"  },
+  { id:"wwii",     num:"Act III", name:"Home Front",   years:"1940–1945", color:"--coral", lt:"--coral-lt" },
+];
+
+const CARDS = [
+  {id:"t1",act:"twenties",q:"What did the vote actually change for women politically in the 1920s?",a:"Almost nothing right away. Women voted like the men in their families, so parties stopped courting them and Congress dropped them from committees once it was clear they weren't a bloc."},
+  {id:"t2",act:"twenties",q:"Sheppard-Towner Act, 1921 — what was it?",a:"The first federally funded health care act. It paid for state health centers and public health nurses to cut infant and maternal mortality — early proof women's votes had clout. The AMA hated it."},
+  {id:"t3",act:"twenties",q:"Who pushed the 1923 Equal Rights Amendment, and what happened?",a:"Alice Paul and the National Women's Party. It would have made all laws apply equally to men and women — but it never gained traction."},
+  {id:"t4",act:"twenties",q:"What is a \u201Cpink collar\u201D job?",a:"Women's non-labor office work: stenographer, switchboard operator, typist. It grew fast as businesses expanded their admin staff."},
+  {id:"t5",act:"twenties",q:"How did the idea of marriage change in the 1920s?",a:"It shifted from a companionate partnership to a romantic, sexual union. A wife was now expected to be her husband's \u201Cpal\u201D and keep the spark alive."},
+  {id:"t6",act:"twenties",q:"What was a \u201CBoston Marriage,\u201D and what happened to it?",a:"Two women living together as devoted companions — once socially accepted. As sex became openly discussed, that companionship became far less acceptable."},
+  {id:"t7",act:"twenties",q:"How many Black women moved north in the Great Migration during the 1920s?",a:"About 749,000, most fleeing the segregated South where they were largely limited to domestic work or sharecropping."},
+  {id:"t8",act:"twenties",q:"How many Mexicans migrated to the U.S. between 1910 and 1930?",a:"Over 1 million — roughly 10% of Mexico's entire population, largely fleeing civil war and taking work as migrant laborers or domestics."},
+  {id:"t9",act:"twenties",q:"Name two major women in Jazz Age music.",a:"Bessie Smith and Mamie Smith. Mamie's \u201CCrazy Blues\u201D sold 8,000 records a week in 1920; Bessie sold 6 million in six years."},
+  {id:"t10",act:"twenties",q:"Myth-bust: did women's votes cause Prohibition?",a:"No. The 18th Amendment came before the 19th. Anti-German WWI sentiment plus long-running groups like the WCTU and Anti-Saloon League drove it."},
+  {id:"t11",act:"twenties",q:"Kotex, 1921 — why did it matter?",a:"First mass-marketed disposable sanitary napkin, built on WWI wood-pulp bandage tech. It ended the era of washable pads and rags."},
+  {id:"t12",act:"twenties",q:"What was the effective birth control of the 1920s — and how did it get here?",a:"The diaphragm with spermicidal jelly. Margaret Sanger's second husband, Noah Slee, smuggled German-made diaphragms in inside oil drums."},
+  {id:"t13",act:"twenties",q:"Amelia Earhart — what made 1932 her year?",a:"She became the first woman to fly solo across the Atlantic. She'd only been a passenger on the 1928 crossing. She vanished in 1937."},
+  {id:"t14",act:"twenties",q:"Who was \u201CBrave Bessie\u201D?",a:"Bessie Coleman. Barred from American flight schools for being Black, she trained in France and came home a stunt pilot. She died in a 1926 crash."},
+  {id:"t15",act:"twenties",q:"Gertrude Ederle, 1926 — what did she do?",a:"Swam the English Channel — 21 miles of freezing, jellyfish-filled water — faster than any of the five men who'd done it before her."},
+  {id:"t16",act:"twenties",q:"What's Margaret Mead's origin story?",a:"She arrived at DePauw expecting an intellectual feast, found sorority and football culture instead, and transferred to Barnard — where she became a world-famous anthropologist."},
+  {id:"t17",act:"twenties",q:"When did Miss America start, and why was it canceled?",a:"1921. It was suspended from 1928 to 1935 after Atlantic City hotel owners complained their customers found it immoral."},
+  {id:"t18",act:"twenties",q:"Who was \u201CLipstick\u201D at The New Yorker?",a:"Lois Long, writing under a pen name. She reviewed the bars, parties and nightlife of Jazz Age New York and documented the era's sexual revolution."},
+
+  {id:"d1",act:"thirties",q:"Did buying less during the Depression help the economy?",a:"No — it made it worse. As families cut back, factories laid off more workers, which cut spending further. A snowball."},
+  {id:"d2",act:"thirties",q:"What was a \u201CHooverville\u201D?",a:"A shantytown on the edge of town where families who'd lost their homes ended up — named sarcastically after President Hoover."},
+  {id:"d3",act:"thirties",q:"The New Deal in one sentence?",a:"FDR's programs for relief, recovery, and reform of the practices that caused the crash — though they mostly helped men's union jobs first."},
+  {id:"d4",act:"thirties",q:"Fair Labor Standards Act, 1938 — the catch for women?",a:"It set a minimum wage (25\u00A2/hr) and maximum hours, but didn't cover field work or domestic service — jobs a great many women held."},
+  {id:"d5",act:"thirties",q:"Frances Perkins — her big first?",a:"First woman in a U.S. Cabinet, as FDR's Secretary of Labor. She helped pass the Social Security Act and the Fair Labor Standards Act."},
+  {id:"d6",act:"thirties",q:"Eleanor Roosevelt and Marian Anderson — what's the story?",a:"When the DAR refused to let Anderson, a Black opera singer, perform at Constitution Hall, Eleanor resigned from the DAR and helped move the concert to the Lincoln Memorial — 75,000 people came."},
+  {id:"d7",act:"thirties",q:"Why were married women fired from federal jobs in the '30s?",a:"A federal law barred employing both spouses in government work. Three-quarters of the people forced to quit were women."},
+  {id:"d8",act:"thirties",q:"What did Black domestic workers earn — and what did some call it?",a:"As little as $5 a week for full-time work; some got only lunch and carfare. Some called it the new \u201Cslave trade\u201D as desperate white women undercut them."},
+  {id:"d9",act:"thirties",q:"Dorothea Lange — what was her role?",a:"A New Deal photographer who documented migrant hardship. Her images of mothers and children built middle-class support for relief programs."},
+  {id:"d10",act:"thirties",q:"What were \u201Csoap operas,\u201D and why that name?",a:"Fifteen-minute daytime radio serials like Ma Perkins and Helen Trent, sponsored by laundry detergent makers — a lifeline for isolated rural women."},
+  {id:"d11",act:"thirties",q:"What happened to the birthrate in the 1930s, and why?",a:"It fell — partly from Margaret Sanger's work normalizing birth control, partly because couples delayed marriage and children in a bad economy."},
+  {id:"d12",act:"thirties",q:"Who was Sally Rand?",a:"A dancer stranded in Chicago who invented a sensational fan dance at the 1933 World's Fair after losing her savings in the crash. \u201CI got my first $1,000 a week\u201D — and bought a tractor for her stepfather."},
+  {id:"d13",act:"thirties",q:"The TVA — what did it do for rural women?",a:"Brought electrification to rural areas. For farm wives who'd worked by kerosene lamp, it was a wholesale change in daily life."},
+  {id:"d14",act:"thirties",q:"Mae West vs. Hollywood censorship — what happened?",a:"Her innuendo-packed hits made her the second-highest-paid person in the country and so alarmed watchdogs that she helped provoke the 1934 Production Code — which then ended her career."},
+  {id:"d15",act:"thirties",q:"Gone with the Wind — quick facts?",a:"Margaret Mitchell's 1936 novel sold a million copies at three dollars each; the film came in 1939. Scarlett broke every rule except the ones about sex — \u201Ca flapper in reverse.\u201D"},
+  {id:"d16",act:"thirties",q:"Who was the girl-detective icon of the 1930s?",a:"Nancy Drew — eighteen, free of school, with a wealthy lawyer father and impossible competence. Pure Depression-era escape."},
+
+  {id:"w1",act:"wwii",q:"Jeannette Rankin — what's her singular record?",a:"First woman elected to Congress, in 1916. The only member to vote against U.S. entry into both World Wars. Police escorted her through the angry crowd in 1941."},
+  {id:"w2",act:"wwii",q:"What is the WAC, and who fought for it?",a:"The Women's Army Corps, pushed through by Rep. Edith Nourse Rogers after WWI — when women who served overseas got no military status and no compensation if hurt."},
+  {id:"w3",act:"wwii",q:"How many women enlisted during WWII?",a:"More than 350,000, mainly in the WAC and the nursing corps."},
+];
+
+const QUIZ = [
+  {act:"twenties",q:"The Sheppard-Towner Act of 1921 was aimed mainly at:",o:["Women's voting rights","Infant and maternal health care funding","Equal pay for equal work","Prohibition enforcement"],c:1,w:"It was the first federally funded health care act, cutting infant and maternal mortality through state health centers."},
+  {act:"twenties",q:"Which came first — the 18th Amendment (Prohibition) or the 19th (suffrage)?",o:["The 18th","The 19th","Same year","Neither passed in the 1920s"],c:0,w:"Prohibition came first, so women's votes can't have caused it."},
+  {act:"twenties",q:"Alice Paul's 1923 Equal Rights Amendment:",o:["Passed easily","Was never proposed","Failed to gain traction","Applied only to federal workers"],c:2,w:"It would have required equal application of all laws to men and women, but stalled politically."},
+  {act:"twenties",q:"\u201CPink collar\u201D jobs of the 1920s included:",o:["Factory floor supervisors","Stenographers and switchboard operators","Airline pilots","Union organizers"],c:1,w:"Pink collar meant clerical work: stenography, typing, switchboard operating."},
+  {act:"twenties",q:"About how many Mexicans migrated to the U.S. between 1910 and 1930?",o:["10,000","100,000","Over 1 million","5 million"],c:2,w:"Over a million — roughly 10% of Mexico's total population at the time."},
+  {act:"twenties",q:"Kotex mattered in 1921 because it was:",o:["The first birth control pill","The first mass-market disposable sanitary napkin","A flapper cosmetics brand","A women's magazine"],c:1,w:"It replaced washable pads and rags, built from WWI wood-pulp bandage technology."},
+  {act:"twenties",q:"Bessie Coleman trained as a pilot in France because:",o:["It was cheaper","U.S. flight schools barred Black students","She wanted to tour Europe","Her sponsor was French"],c:1,w:"American flight schools refused Black students, so she went to France."},
+  {act:"twenties",q:"A \u201CBoston Marriage\u201D referred to:",o:["A shotgun wedding","Two women living together as companions","A common-law marriage","A match made by a matchmaker"],c:1,w:"It described devoted companionship between two women — increasingly stigmatized as the '20s went on."},
+  {act:"twenties",q:"The 1920s shift in marriage meant a wife was now expected to be her husband's:",o:["Business partner only","Pal and romantic companion","Financial dependent, full stop","Chaperone"],c:1,w:"Marriage moved toward a romantic, sexual union — with the wife as pal and keeper of the spark."},
+  {act:"twenties",q:"How many Black women moved north in the 1920s Great Migration?",o:["About 75,000","About 749,000","About 7.5 million","About 7,000"],c:1,w:"Roughly 749,000, most fleeing segregation and narrow work options in the South."},
+  {act:"twenties",q:"Which two women were among the biggest names in Jazz Age music?",o:["Zelda Fitzgerald and Lois Long","Bessie Smith and Mamie Smith","Margaret Mead and Amelia Earhart","Dorothy Bromley and Frances Perkins"],c:1,w:"Mamie Smith's \u201CCrazy Blues\u201D set off a craze; Bessie Smith saved Columbia Records in its infancy."},
+  {act:"twenties",q:"Margaret Sanger's husband smuggled diaphragms into the country hidden inside:",o:["Piano crates","Oil drums","Church pews","Hat boxes"],c:1,w:"Noah Slee, a motor oil magnate, shipped them to his Montreal plant in Three-in-One Oil drums."},
+  {act:"twenties",q:"In 1932, Amelia Earhart became the first woman to:",o:["Cross the Atlantic as a passenger","Fly solo across the Atlantic","Fly around the world","Earn a pilot's license"],c:1,w:"She'd crossed as a passenger in 1928; 1932 was the solo flight."},
+  {act:"twenties",q:"Gertrude Ederle's 1926 feat was:",o:["Olympic gold in diving","Swimming the English Channel faster than any man before her","Founding a swim school","Starring in Swim Girl, Swim"],c:1,w:"Twenty-one miles of cold water, faster than the five men who'd done it before her."},
+  {act:"twenties",q:"Margaret Mead transferred away from which college, finding it too focused on Greek life?",o:["Barnard","Vassar","DePauw","Smith"],c:2,w:"She expected an intellectual feast at DePauw, found muskrat coats and sorority pins, and left for Barnard."},
+  {act:"twenties",q:"Miss America was suspended from 1928 to 1935 because:",o:["Of the stock market crash","Atlantic City hotel owners called it immoral","Nobody would compete","Of a judging scandal"],c:1,w:"Hotel owners complained their customers found the contest immoral."},
+  {act:"twenties",q:"Lois Long wrote her New Yorker nightlife column under the pen name:",o:["Rouge","Lipstick","Flapper","Vamp"],c:1,w:"As \u201CLipstick\u201D she chronicled Jazz Age bars, parties and crowds."},
+  {act:"twenties",q:"By 1927, roughly what share of women wore rouge?",o:["10 percent","25 percent","50 percent","90 percent"],c:2,w:"A survey found 50 percent wore rouge and 90 percent wore face powder — powdering became a reflex."},
+
+  {act:"thirties",q:"The Fair Labor Standards Act of 1938 largely excluded:",o:["Factory workers","Field workers and domestics","Union members","Government employees"],c:1,w:"Wage and hour protections didn't reach field work or domestic service — jobs many women held."},
+  {act:"thirties",q:"Frances Perkins made history as:",o:["First woman on the Supreme Court","First woman in a U.S. Cabinet","First woman Senator","First woman governor"],c:1,w:"FDR named her Secretary of Labor — the first woman ever to hold a Cabinet-level position."},
+  {act:"thirties",q:"Eleanor Roosevelt resigned from the DAR after the group:",o:["Opposed the New Deal","Barred Marian Anderson from Constitution Hall","Criticized FDR","Refused to admit working women"],c:1,w:"The DAR barred Anderson for being Black; Eleanor resigned and helped move the concert to the Lincoln Memorial."},
+  {act:"thirties",q:"Married women were pushed out of federal jobs in the Depression because:",o:["They were considered less qualified","A law barred employing both spouses","They requested maternity leave","Unions demanded it"],c:1,w:"If both spouses worked for the government, one had to go. Three-quarters forced out were women."},
+  {act:"thirties",q:"Depression-era Black domestic workers sometimes called their situation the new:",o:["\u201CCompany town\u201D","\u201CSlave trade\u201D","\u201CPoor house\u201D","\u201CServant class\u201D"],c:1,w:"Wages collapsed as newly desperate white women took domestic jobs and undercut them."},
+  {act:"thirties",q:"Dorothea Lange is best known for:",o:["Directing New Deal radio dramas","Photographing migrant hardship for the New Deal","Writing Gone with the Wind","Founding the WAC"],c:1,w:"Her photographs of migrant mothers and children built public support for relief programs."},
+  {act:"thirties",q:"Soap operas got their name from:",o:["Sudsy plotlines","Laundry detergent sponsors","A host named Soap","Being set in laundromats"],c:1,w:"Detergent makers sponsored the fifteen-minute daily serials aimed at housewives."},
+  {act:"thirties",q:"The TVA mattered to rural women mainly by:",o:["Creating factory jobs","Bringing electrification to rural areas","Funding rural schools","Building highways"],c:1,w:"Electricity split the long, bleak nights on the farm — no more working by kerosene lamp."},
+  {act:"thirties",q:"Nancy Drew debuted in the 1930s as:",o:["A working reporter","A wealthy, hyper-competent teen detective","A social worker","A soap opera character"],c:1,w:"Eighteen, no job, free of school, and impossibly capable — escape for Depression-era girls."},
+  {act:"thirties",q:"Why did cutting back on spending make the Depression worse?",o:["It caused inflation","Less demand meant more layoffs, which cut demand further","It triggered a market rally","It had no real effect"],c:1,w:"Reduced buying forced factories to lay off more workers — a snowballing cycle."},
+  {act:"thirties",q:"A \u201CHooverville\u201D was:",o:["A New Deal housing project","A shantytown for families who'd lost their homes","A nickname for the White House","A type of relief check"],c:1,w:"Named sarcastically after President Hoover; they sat on the outskirts of town."},
+  {act:"thirties",q:"The New Deal's three broad goals were relief, recovery, and:",o:["Retaliation","Reform","Relocation","Rationing"],c:1,w:"Relief for the struggling, recovery for the economy, reform of what caused the crash."},
+  {act:"thirties",q:"The 1930s birthrate decline was driven partly by:",o:["A tax on children","Birth control advocacy plus delayed marriage in a bad economy","A one-child policy","A measles epidemic"],c:1,w:"For the first time in American history, the nation was not replacing itself."},
+  {act:"thirties",q:"Sally Rand became a Depression-era celebrity for her:",o:["Fan dance at the 1933 Chicago World's Fair","Marathon dancing record","Radio soap role","Fashion line"],c:0,w:"Stranded in Chicago after losing her savings, she rode in as Lady Godiva and became the star of the Fair."},
+  {act:"thirties",q:"Mae West's films helped provoke which 1934 development?",o:["The Social Security Act","The Hollywood Production Code","The Fair Labor Standards Act","The WAC"],c:1,w:"Her innuendo alarmed the censors into strict self-regulation — which then squeezed her out."},
+  {act:"thirties",q:"Critics described Gone with the Wind's Scarlett O'Hara as:",o:["A tragic heroine","A flapper in reverse","A modern feminist icon","A stock Southern belle"],c:1,w:"She could do anything except pick the right man — she broke every rule except the ones about sex."},
+
+  {act:"wwii",q:"Jeannette Rankin's unique voting record is that she:",o:["Voted for every war bill","Was the only member of Congress to vote against both World Wars","Never voted on war bills","Voted only on economic bills"],c:1,w:"She voted no on entry to both wars. Police escorted her to her office through the crowd in 1941."},
+  {act:"wwii",q:"The Women's Army Corps was championed by:",o:["Eleanor Roosevelt","Frances Perkins","Edith Nourse Rogers","Jeannette Rankin"],c:2,w:"Rogers had served as a Red Cross volunteer in WWI and remembered how badly the military treated those women."},
+  {act:"wwii",q:"About how many women enlisted in the U.S. military during WWII?",o:["35,000","100,000","More than 350,000","Over 1 million"],c:2,w:"Mainly in the WAC and the nursing corps."},
+];
+
+/* ================= state ================= */
+const KEY = "americas-women-revue";
+const BLANK = { points:0, known:[], bestCharleston:0, bestQuiz:{} };
+let S = { ...BLANK };
+let act = "twenties";
+let view = "bill";
+
+function load(){
+  try{ const r = localStorage.getItem(KEY); if(r) S = { ...BLANK, ...JSON.parse(r) }; }
+  catch(e){ /* first visit, or storage unavailable */ }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){ /* storage unavailable — the session still works */ }
+}
+function actInfo(id){ return ACTS.find(a=>a.id===id); }
+function paint(){
+  const a = actInfo(act);
+  document.documentElement.style.setProperty("--act", `var(${a.color})`);
+  document.documentElement.style.setProperty("--act-lt", `var(${a.lt})`);
+}
+function shuffle(arr){
+  const x=[...arr];
+  for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; }
+  return x;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function frame(inner, cls=""){ return `<div class="frame ${cls}"><div class="frame-in">${inner}</div></div>`; }
+const stage = document.getElementById("stage");
+function go(v){ view=v; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* ================= the bill ================= */
+function billView(){
+  const nCards = CARDS.filter(c=>c.act===act).length;
+  const nQuiz  = QUIZ.filter(q=>q.act===act).length;
+  const turns = [
+    ["cards","Calling Cards",`${nCards} cards`,"Flip through the names and terms at your own pace."],
+    ["quiz","The Quiz Show",`${nQuiz} questions`,"Multiple choice. You'll know at once, and you'll know why."],
+    ["charleston","Charleston Round","60 seconds","Fast as you can. Then sixty to catch your breath."],
+    ["playbill","The Playbill",`${S.points} points`,"Your progress across all three acts."],
+  ];
+  stage.innerHTML = `
+    <p class="section-label">Choose your act</p>
+    <div class="acts">
+      ${ACTS.map(a=>`
+        <button class="act" data-act="${a.id}" aria-pressed="${a.id===act}">
+          <div class="frame"><div class="frame-in">
+            <div class="num">${a.num}</div>
+            <div class="nm">${a.name}</div>
+            <div class="yr">${a.years}</div>
+          </div></div>
+        </button>`).join("")}
+    </div>
+
+    <p class="section-label" style="margin-top:1.8rem">Tonight's programme</p>
+    <div class="bill">
+      ${turns.map(([id,t,scope,d])=>`
+        <button class="turn" data-go="${id}">
+          <div class="frame"><div class="frame-in">
+            <span class="ord">${scope}</span>
+            <div class="t">${t}</div>
+            <div class="d">${d}</div>
+          </div></div>
+        </button>`).join("")}
+    </div>
+
+    <div class="tally">
+      <span>House total</span>
+      <b>${S.points} pts</b>
+    </div>`;
+
+  stage.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{ act=b.dataset.act; paint(); render(); });
+  stage.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+
+function bar(title){
+  const a = actInfo(act);
+  return `<div class="bar">
+    <button class="back" data-back aria-label="Back to the bill">&#8592;</button>
+    <h2>${title}</h2>
+    <span class="chip">${a.num} &middot; ${a.name}</span>
+  </div>`;
+}
+function wireBack(){ const b=stage.querySelector("[data-back]"); if(b) b.onclick=()=>go("bill"); }
+
+/* ================= calling cards ================= */
+let deck=[], pos=0, flipped=false;
+function cardsView(){
+  const all = CARDS.filter(c=>c.act===act);
+  if(!deck.length || !all.some(c=>c.id===deck[0])) { deck = all.map(c=>c.id); pos=0; flipped=false; }
+  const c = all.find(x=>x.id===deck[pos]);
+  const got = S.known.includes(c.id);
+  const n = all.filter(x=>S.known.includes(x.id)).length;
+
+  stage.innerHTML = `
+    ${bar("Calling Cards")}
+    <div class="meta"><span>Card ${pos+1} of ${deck.length}</span><span>Known ${n} of ${all.length}</span></div>
+    <div class="deck">
+      <button class="card ${flipped?"flipped":""}" id="card" aria-label="Flip card">
+        <div class="face front"><div class="frame"><div class="frame-in">
+          ${got?'<span class="known">&#10022;</span>':""}
+          <p class="tag">Tap to turn</p>
+          <p class="q">${esc(c.q)}</p>
+        </div></div></div>
+        <div class="face back"><div class="frame"><div class="frame-in">
+          <p class="tag">The answer</p>
+          <p class="a">${esc(c.a)}</p>
+        </div></div></div>
+      </button>
+    </div>
+    <div class="row">
+      ${flipped
+        ? `<button class="btn" data-again>Show again</button><button class="btn solid" data-got>I know it &middot; +10</button>`
+        : `<button class="btn" data-prev>Previous</button><button class="btn solid" data-flip>Turn card</button>`}
+    </div>`;
+
+  wireBack();
+  const card = stage.querySelector("#card");
+  card.onclick = ()=>{ flipped=!flipped; render(); };
+  const q=(s,f)=>{ const el=stage.querySelector(s); if(el) el.onclick=f; };
+  q("[data-flip]", ()=>{ flipped=true; render(); });
+  q("[data-prev]", ()=>{ pos=(pos-1+deck.length)%deck.length; flipped=false; render(); });
+  q("[data-again]", ()=>{ const id=deck[pos]; deck=deck.filter((_,i)=>i!==pos).concat(id); if(pos>=deck.length-1) pos=0; flipped=false; render(); });
+  q("[data-got]", ()=>{
+    if(!S.known.includes(c.id)){ S.known.push(c.id); S.points+=10; save(); }
+    pos=(pos+1)%deck.length; flipped=false; render();
+  });
+}
+
+/* ================= quiz show ================= */
+let qOrder=[], qi=0, qPick=null, qScore=0, qDone=false;
+function quizView(){
+  const pool = QUIZ.filter(q=>q.act===act);
+  if(!qOrder.length || qOrder[0].act!==act){ qOrder=shuffle(pool); qi=0; qPick=null; qScore=0; qDone=false; }
+
+  if(qDone){
+    stage.innerHTML = `${bar("The Quiz Show")}
+      ${frame(`<div class="result">
+        <p class="h">Curtain</p>
+        <p class="n">${qScore}<span style="font-size:1.6rem;color:var(--ivory-dim)">/${qOrder.length}</span></p>
+        <p class="s">${qScore*15} points to the house</p>
+        <button class="btn solid" data-encore>Encore</button>
+      </div>`)}`;
+    wireBack();
+    stage.querySelector("[data-encore]").onclick=()=>{ qOrder=shuffle(pool); qi=0; qPick=null; qScore=0; qDone=false; render(); };
+    return;
+  }
+
+  const q = qOrder[qi];
+  stage.innerHTML = `
+    ${bar("The Quiz Show")}
+    <div class="meta"><span>Question ${qi+1} of ${qOrder.length}</span><span>Score ${qScore}</span></div>
+    ${frame(`
+      <p class="qtext">${esc(q.q)}</p>
+      <div class="opts">
+        ${q.o.map((o,i)=>{
+          let cls=""; let mk="";
+          if(qPick!==null){
+            if(i===q.c){ cls="right"; mk="&#10003;"; }
+            else if(i===qPick){ cls="wrong"; mk="&#10007;"; }
+          }
+          return `<button class="opt ${cls}" data-i="${i}" ${qPick!==null?"disabled":""}>
+            <span>${esc(o)}</span><span class="mk">${mk}</span></button>`;
+        }).join("")}
+      </div>
+      ${qPick!==null?`<p class="why">${esc(q.w)}</p>`:""}
+    `)}
+    ${qPick!==null?`<div class="row" style="margin-top:1rem">
+      <button class="btn solid" data-next>${qi+1<qOrder.length?"Next question":"See the score"}</button></div>`:""}`;
+
+  wireBack();
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(qPick!==null) return;
+    qPick=+b.dataset.i;
+    if(qPick===q.c) qScore++;
+    render();
+  });
+  const nx=stage.querySelector("[data-next]");
+  if(nx) nx.onclick=()=>{
+    if(qi+1<qOrder.length){ qi++; qPick=null; render(); }
+    else{
+      S.points += qScore*15;
+      S.bestQuiz[act] = Math.max(S.bestQuiz[act]||0, qScore);
+      save(); qDone=true; render();
+    }
+  };
+}
+
+/* ================= charleston round ================= */
+let cPhase="ready", cOrder=[], ci=0, cPick=null, cScore=0, cSec=60, cTimer=null;
+function stopClock(){ if(cTimer){ clearInterval(cTimer); cTimer=null; } }
+function startClock(){
+  stopClock();
+  cTimer = setInterval(()=>{
+    cSec--;
+    if(cSec<=0){
+      if(cPhase==="go"){ cPhase="rest"; cSec=60; render(); }
+      else{
+        stopClock(); cPhase="over";
+        S.points += cScore*5;
+        S.bestCharleston = Math.max(S.bestCharleston, cScore);
+        save(); render();
+      }
+      return;
+    }
+    const el=document.getElementById("clock");
+    if(el) el.textContent = cSec+"s";
+  },1000);
+}
+function charlestonView(){
+  const pool = QUIZ.filter(q=>q.act===act);
+
+  if(cPhase==="ready"){
+    stage.innerHTML = `${bar("Charleston Round")}
+      ${frame(`<div class="result">
+        <p class="h">Sixty seconds</p>
+        <p class="s" style="margin-top:.8rem;line-height:1.7;max-width:34ch;margin-inline:auto">
+          Answer as many as you can before the band stops. Then sixty seconds to catch your breath, and away again.
+        </p>
+        <button class="btn solid" data-start>Strike up the band</button>
+      </div>`)}`;
+    wireBack();
+    stage.querySelector("[data-start]").onclick=()=>{
+      cOrder=shuffle(pool); ci=0; cPick=null; cScore=0; cSec=60; cPhase="go";
+      render(); startClock();
+    };
+    return;
+  }
+
+  if(cPhase==="over"){
+    stage.innerHTML = `${bar("Charleston Round")}
+      ${frame(`<div class="result">
+        <p class="h">The band stops</p>
+        <p class="n">${cScore}</p>
+        <p class="s">${cScore*5} points &middot; best round: ${S.bestCharleston}</p>
+        <button class="btn solid" data-again>Go again</button>
+      </div>`)}`;
+    wireBack();
+    stage.querySelector("[data-again]").onclick=()=>{ cPhase="ready"; render(); };
+    return;
+  }
+
+  const rest = cPhase==="rest";
+  const q = cOrder[ci % cOrder.length];
+  stage.innerHTML = `
+    ${bar("Charleston Round")}
+    <div class="meta">
+      <span>${rest?"Breather":"On the floor"} &middot; Score ${cScore}</span>
+      <span class="clock ${rest?"rest":""}" id="clock">${cSec}s</span>
+    </div>
+    ${rest
+      ? `<div class="breather"><p class="big">Catch your breath</p><p>The next round starts on its own.</p></div>`
+      : frame(`
+        <p class="qtext" style="font-size:1.14rem">${esc(q.q)}</p>
+        <div class="opts">
+          ${q.o.map((o,i)=>{
+            let cls="";
+            if(cPick!==null){ if(i===q.c) cls="right"; else if(i===cPick) cls="wrong"; }
+            return `<button class="opt ${cls}" data-i="${i}" style="font-size:.92rem;padding:.65rem .8rem"><span>${esc(o)}</span></button>`;
+          }).join("")}
+        </div>`)}`;
+
+  wireBack();
+  const back = stage.querySelector("[data-back]");
+  if(back) back.onclick=()=>{ stopClock(); cPhase="ready"; go("bill"); };
+
+  stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(cPick!==null || rest) return;
+    cPick=+b.dataset.i;
+    if(cPick===q.c) cScore++;
+    render();
+    setTimeout(()=>{ if(cPhase==="go"){ cPick=null; ci++; render(); } },420);
+  });
+}
+
+/* ================= playbill ================= */
+function playbillView(){
+  stage.innerHTML = `
+    ${bar("The Playbill")}
+    ${frame(`<div class="total"><p class="l">House total</p><p class="v">${S.points}</p></div>`)}
+    <div class="stats">
+      ${ACTS.map(a=>{
+        const all = CARDS.filter(c=>c.act===a.id);
+        const got = all.filter(c=>S.known.includes(c.id)).length;
+        const pct = all.length? Math.round(got/all.length*100) : 0;
+        return `<div class="stat"><div class="frame"><div class="frame-in">
+          <p class="nm" style="color:var(${a.lt})">${a.name}</p>
+          <p class="fr" style="color:var(${a.lt})">${got}/${all.length}</p>
+          <div class="meter"><i style="width:${pct}%;background:var(${a.lt})"></i></div>
+          <p class="bs">Quiz best ${S.bestQuiz[a.id]||0}</p>
+        </div></div></div>`;
+      }).join("")}
+    </div>
+    <div class="record">
+      <span class="di" aria-hidden="true"></span>
+      <div>
+        <p class="rt">Best Charleston Round: ${S.bestCharleston} correct</p>
+        <p class="rs">Beat it on the floor</p>
+      </div>
+    </div>
+    <button class="reset" data-reset>Clear the house</button>`;
+  wireBack();
+  stage.querySelector("[data-reset]").onclick=()=>{
+    S = { ...BLANK, known:[], bestQuiz:{} };
+    save(); render();
+  };
+}
+
+/* ================= router ================= */
+function render(){
+  paint();
+  if(view!=="charleston" && cTimer){ stopClock(); cPhase="ready"; }
+  if(view==="bill") billView();
+  else if(view==="cards") cardsView();
+  else if(view==="quiz") quizView();
+  else if(view==="charleston") charlestonView();
+  else playbillView();
+}
+
+load();
+paint();
+render();
+</script>
+</body>
+</html>
